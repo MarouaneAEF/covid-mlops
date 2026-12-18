@@ -49,6 +49,7 @@ model.eval()
 - **V1**: the API receives two files, the image and its lung mask.
 - **V2**: a U-Net predicts the mask, so the API only needs the image.
 - **Storage**: DagsHub is the DVC remote. MLflow artifacts are stored in a Docker volume.
+- **Database**: PostgreSQL stores image metadata and predictions. Image files are never stored in the database.
 - **Environment**: uv, with `pyproject.toml` and `uv.lock`.
 - **Language**: code, comments, documentation and commit messages are in English.
 
@@ -110,8 +111,8 @@ file_rouge/
    Done when: the package can be imported and a test loads the ResNet50.
 2. **Tests and CI**: pytest and GitHub Actions. After step 7, add test containers for authentication, authorization and content.
    Done when: tests pass on every push.
-3. **DVC and DagsHub**: version the images and the checkpoint.
-   Done when: `dvc pull` restores everything in a fresh clone.
+3. **Online data**: DVC and DagsHub for the images and the checkpoint, PostgreSQL for the image metadata.
+   Done when: `dvc pull` restores the files in a fresh clone, and the `images` table has one row per Kaggle image.
 4. **Frozen split**: `train.csv`, `val.csv`, `test.csv`, with settings in `params.yaml`.
    Done when: the sets share no image and every run gives the same result.
 5. **MLflow**: tracking server, experiments, runs, artifacts and registry.

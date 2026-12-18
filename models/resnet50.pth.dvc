@@ -1,0 +1,5 @@
+outs:
+- md5: 3df717080f674b8b888772dd2d4b53a4
+  size: 94343430
+  hash: md5
+  path: resnet50.pth
