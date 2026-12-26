@@ -1,0 +1,4 @@
+train:
+  epochs: 3
+  lr: .01
+  batch_size: 32

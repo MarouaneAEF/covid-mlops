@@ -1,0 +1,30 @@
+stages:
+  split:
+    cmd: uv run scripts/split_data.py
+    deps:
+      - scripts/split_data.py
+    outs:
+      - data/splits/train.csv:
+          cache: false
+      - data/splits/test.csv:
+          cache: false
+      - data/splits/val.csv:
+          cache: false
+  train:
+    cmd: uv run src/covid_mlops/train.py
+    deps:
+      - src/covid_mlops/train.py
+      - data/splits/train.csv
+    params:
+      - train
+    outs:
+      - models/resnet50_best.pth 
+  evaluate:
+    cmd: uv run src/covid_mlops/evaluate.py
+    deps:
+      - src/covid_mlops/evaluate.py
+      - data/splits/test.csv
+      - models/resnet50_best.pth
+    metrics:
+      - metrics.json:
+          cache: false 

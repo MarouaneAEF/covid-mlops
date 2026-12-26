@@ -19,7 +19,6 @@ def predict(model, image_path, mask_path):
 if __name__ == "__main__":
 
     image_path, mask_path = "data/raw/COVID/images/COVID-3615.png", "data/raw/COVID/masks/COVID-3615.png"
-    image_path, mask_path = "data/raw/COVID/images/COVID-3615.png", "data/raw/COVID/masks/COVID-3615.png"
     
     import mlflow
 

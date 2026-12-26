@@ -34,10 +34,15 @@ def evaluate(model, csv_path):
 
 if __name__ == "__main__":
 
-    model = load_model("models/resnet50.pth")
+    model = load_model("models/resnet50_best.pth")
     results = evaluate(model, "data/splits/test.csv")
+    print(results)
     
-    print(results["recall"], results["precision"], results["roc_auc"])
+    import json
+    
+    
+    with open("metrics.json", "w") as f:
+        json.dump(results, f, indent=2)
 
 
 

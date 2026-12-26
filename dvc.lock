@@ -1,0 +1,64 @@
+schema: '2.0'
+stages:
+  split:
+    cmd: uv run scripts/split_data.py
+    deps:
+    - path: scripts/split_data.py
+      hash: md5
+      md5: f8b592bac14c72fcb991e489367a008d
+      size: 1455
+    outs:
+    - path: data/splits/test.csv
+      hash: md5
+      md5: 8d56aae935f4866128e6bf933fc3a57b
+      size: 402664
+    - path: data/splits/train.csv
+      hash: md5
+      md5: c372ef5081201b7e044c76906fd1836b
+      size: 1879022
+    - path: data/splits/val.csv
+      hash: md5
+      md5: 3b1a423baba945b128061ce14216790f
+      size: 402674
+  train:
+    cmd: uv run src/covid_mlops/train.py
+    deps:
+    - path: data/splits/train.csv
+      hash: md5
+      md5: c372ef5081201b7e044c76906fd1836b
+      size: 1879022
+    - path: src/covid_mlops/train.py
+      hash: md5
+      md5: 05cc76c0824124600ab1f6392c802455
+      size: 2002
+    params:
+      params.yaml:
+        train:
+          epochs: 3
+          lr: 0.01
+          batch_size: 32
+    outs:
+    - path: models/resnet50_best.pth
+      hash: md5
+      md5: de235600336d209095c03825e58351be
+      size: 94338915
+  evaluate:
+    cmd: uv run src/covid_mlops/evaluate.py
+    deps:
+    - path: data/splits/test.csv
+      hash: md5
+      md5: 8d56aae935f4866128e6bf933fc3a57b
+      size: 402664
+    - path: models/resnet50_best.pth
+      hash: md5
+      md5: de235600336d209095c03825e58351be
+      size: 94338915
+    - path: src/covid_mlops/evaluate.py
+      hash: md5
+      md5: f5a302aa13f064b47caf74776adc5d04
+      size: 1201
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 6edc72c50d57b6394438131367bcd7b2
+      size: 102
