@@ -29,14 +29,14 @@ stages:
       size: 1879022
     - path: src/covid_mlops/train.py
       hash: md5
-      md5: 05cc76c0824124600ab1f6392c802455
-      size: 2002
+      md5: ad200074ccf4a1069ec240faecded96d
+      size: 2020
     params:
       params.yaml:
-        train:
-          epochs: 3
-          lr: 0.01
-          batch_size: 32
+        train.batch_size: 32
+        train.epochs: 3
+        train.lr: 0.01
+        train.sample_size: 320
     outs:
     - path: models/resnet50_best.pth
       hash: md5
@@ -62,3 +62,24 @@ stages:
       hash: md5
       md5: 6edc72c50d57b6394438131367bcd7b2
       size: 102
+  register:
+    cmd: uv run scripts/register_model.py
+    deps:
+    - path: metrics.json
+      hash: md5
+      md5: 6edc72c50d57b6394438131367bcd7b2
+      size: 102
+    - path: models/resnet50_best.pth
+      hash: md5
+      md5: de235600336d209095c03825e58351be
+      size: 94338915
+    - path: scripts/register_model.py
+      hash: md5
+      md5: c34c62f7e8e0ecd42819a306ab3bfb59
+      size: 914
+    params:
+      params.yaml:
+        register.architecture: resnet50
+        register.image_size: 299
+        register.lung_mask: true
+        register.pixel_scaling: divided by 255

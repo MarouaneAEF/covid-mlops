@@ -16,7 +16,10 @@ stages:
       - src/covid_mlops/train.py
       - data/splits/train.csv
     params:
-      - train
+      - train.epochs
+      - train.lr
+      - train.batch_size
+      - train.sample_size
     outs:
       - models/resnet50_best.pth 
   evaluate:
@@ -28,3 +31,14 @@ stages:
     metrics:
       - metrics.json:
           cache: false 
+  register:
+    cmd: uv run scripts/register_model.py
+    deps:
+      - scripts/register_model.py
+      - metrics.json
+      - models/resnet50_best.pth
+    params:
+      - register.architecture
+      - register.image_size
+      - register.pixel_scaling
+      - register.lung_mask

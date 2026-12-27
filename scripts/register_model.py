@@ -1,25 +1,26 @@
 # Imports librairies
 #from mlflow import MlflowClient
 from covid_mlops.models.resnet import load_model 
-from covid_mlops.evaluate import evaluate 
 import mlflow
 import numpy as np
+import yaml 
+import json
+
+with open("params.yaml") as f:
+    config = yaml.safe_load(f)
+params = {**config["register"], **config["train"]}
+
 # Set tracking experiment
 mlflow.set_tracking_uri("http://localhost:8080")
 
 # Define experiment name, run name and artifact_path name
 mlflow.set_experiment("covid-resnet50")
-run_name = "resnet50-v1"
+run_name = "resnet50-pipeline"
 
-params = {
-    "architecture": "resnet50",
-    "image_size": 299,
-    "pixel_scaling": "divided by 255",
-    "lung_mask": True,
-}
+model = load_model("models/resnet50_best.pth")
 
-model = load_model("models/resnet50.pth")
-metrics = evaluate(model, "data/splits/test.csv")
+with open("metrics.json", "r") as f:
+    metrics = json.load(f)
 
 # Store information in tracking server
 with mlflow.start_run(run_name=run_name) as run:

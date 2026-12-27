@@ -2,3 +2,10 @@ train:
   epochs: 3
   lr: .01
   batch_size: 32
+  sample_size: 320
+
+register:
+    architecture: "resnet50"
+    image_size: 299
+    pixel_scaling: "divided by 255"
+    lung_mask: True

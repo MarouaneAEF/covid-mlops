@@ -27,7 +27,7 @@ class XrayDataset(Dataset):
         return image, label
 
 dataset = XrayDataset("data/splits/train.csv")
-dataset.df = dataset.df.sample(320, random_state=42)
+dataset.df = dataset.df.sample(params["sample_size"], random_state=42)
 dataloader = DataLoader(dataset, params["batch_size"], shuffle=True)
 # Start from ImageNet weights
 state = resnet50(weights="IMAGENET1K_V1").state_dict()
