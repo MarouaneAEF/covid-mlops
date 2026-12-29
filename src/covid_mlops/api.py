@@ -1,7 +1,8 @@
-from fastapi import FastAPI, UploadFile
+from fastapi import FastAPI, UploadFile, HTTPException
 from contextlib import asynccontextmanager
 import mlflow
 from covid_mlops.predict import predict
+
 
 
 @asynccontextmanager
@@ -18,10 +19,16 @@ app = FastAPI(lifespan=lifespan)
 @app.get("/health")
 def check_api():
     return {"status": "ok"}
+
 @app.post("/predict")
 def get_predictions(image: UploadFile, mask: UploadFile):
     model = app.state.model
-    probs = predict(model, image.file, mask.file)
+    
+    try:
+        probs = predict(model, image.file, mask.file)
+    except OSError:
+        raise HTTPException(status_code=400, detail="files are not images. Try with .png files")
 
+    
     return {"covid_probability": probs}
 
