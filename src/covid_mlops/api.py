@@ -2,13 +2,17 @@ from fastapi import FastAPI, UploadFile, HTTPException
 from contextlib import asynccontextmanager
 import mlflow
 from covid_mlops.predict import predict
+import os 
+from dotenv import load_dotenv
 
+load_dotenv()
 
+API_ADDRESS = os.environ["API_ADDRESS"]
 
 @asynccontextmanager
 async def lifespan(app):
 
-    mlflow.set_tracking_uri("http://localhost:8080")
+    mlflow.set_tracking_uri(API_ADDRESS)
     model = mlflow.pytorch.load_model("models:/covid-resnet50@champion")
     app.state.model = model
     print("model loaded")
