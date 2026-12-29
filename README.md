@@ -21,7 +21,7 @@ Next: authentication on the API, a BentoML version of the service, Airflow, Ngin
 
 ## Run it
 
-You need Docker, [uv](https://docs.astral.sh/uv/) and about 15 GB of free disk space. No account or token is required.
+You need Docker, [uv](https://docs.astral.sh/uv/) and about 10 GB of free disk space. No account or token is required.
 
 **1. Get the code and create your settings**
 
@@ -81,7 +81,7 @@ Then open http://localhost:8080, go to **Models > covid-resnet50**, and add the 
 docker compose up -d --build
 ```
 
-The first build is slow because of PyTorch, and the image is large (about 10 GB).
+The first build takes a few minutes, mostly to install PyTorch. The image takes about 2 GB on disk.
 
 ## Try it
 
