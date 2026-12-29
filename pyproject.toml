@@ -8,13 +8,16 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.168.4",
     "mlflow>=3.19.0",
     "pandas>=3.1.2",
     "psycopg[binary]>=3.3.10",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.37",
     "scikit-learn>=1.10.0",
     "torch>=2.16.0",
     "torchvision>=0.29.2",
+    "uvicorn>=0.58.0",
 ]
 
 [project.scripts]
