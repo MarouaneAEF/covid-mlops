@@ -6,3 +6,4 @@ data/processed/
 .vscode/
 COURS.md
 .DS_Store
+requirements.txt

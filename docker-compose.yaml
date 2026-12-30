@@ -36,6 +36,15 @@ services:
     environment:
       API_ADDRESS: ${MLFLOW_TRACKING_URI}
       
+  covid-bento:
+      image: covid-bento:latest
+      ports:
+        - "3000:3000"
+      depends_on:
+        - mlflow
+      env_file: .env
+      environment:
+        API_ADDRESS: ${MLFLOW_TRACKING_URI}
 volumes:
       postgres_data:
       mlflow_data:

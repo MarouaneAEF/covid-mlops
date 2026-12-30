@@ -1,0 +1,24 @@
+service: "covid_mlops.service:CovidPredictorService"
+name: covid_service
+description: "COVID detection on chest X-rays, protected by JWT"
+labels:
+  owner: "marouane"
+  project: "covid_prediction"
+
+include:
+  - "src/covid_mlops/**/*.py"
+
+python:
+  requirements_txt: requirements.txt
+  lock_packages: false
+  extra_index_url:
+    - https://download.pytorch.org/whl/cpu
+
+docker:
+  python_version: "3.12"
+
+envs:
+  - name: PYTHONPATH
+    value: /home/bentoml/bento/src/src
+  - name: UV_INDEX_STRATEGY
+    value: unsafe-best-match
