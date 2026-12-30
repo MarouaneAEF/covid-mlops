@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "bentoml>=1.4.40",
     "fastapi>=0.168.4",
     "mlflow>=3.19.0",
     "pandas>=3.1.2",
