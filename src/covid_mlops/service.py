@@ -11,6 +11,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 import jwt
 from pydantic import BaseModel
 from covid_mlops.auth import create_jwt_token
+from mlflow import MlflowClient
 
 load_dotenv()
 
@@ -20,6 +21,7 @@ JWT_ALGORITHM = "HS256"
 USER : dict[str, str] = {
     os.environ["API_USERNAME"]: os.environ["API_PASSWORD"]
 }
+THRESHOLD=.5
 
 
 class Credentials(BaseModel):
@@ -47,16 +49,25 @@ class JWTAuthMiddleware(BaseHTTPMiddleware):
 @bentoml.service
 class CovidService:
     def __init__(self):
-        mlflow.set_tracking_uri(API_ADDRESS)
+        mlflow.set_tracking_uri(API_ADDRESS)   # 1. donner l'adresse
+        client = MlflowClient()                # 2. créer le client, qui la retient
+        # Résolution + chargement en 2 lignes
+        mv = client.get_model_version_by_alias("covid-resnet50", "champion")
         self.model = mlflow.pytorch.load_model("models:/covid-resnet50@champion")
+        self.model_version = mv.version   
         print("model loaded")
     @bentoml.api
     def predict(self, image: Path, mask: Path):
         try:
             prob = predict(self.model, image, mask)
+            if prob >= THRESHOLD:
+                prediction = "COVID"
+            else:
+                prediction = "NON COVID"
+            
         except OSError:
             raise InvalidArgument("files are not images. Try with .png files")
-        return {"covid_probability": prob}
+        return {"covid_probability": prob, "prediction": prediction, "model_version": self.model_version}
 
 
 
@@ -73,8 +84,8 @@ class CovidPredictorService:
 
     @bentoml.api(route="/predict")
     def predict(self, image:Path, mask:Path):
-        proba = self.model_service.predict(image, mask)
-        return proba
+        results = self.model_service.predict(image, mask)
+        return results
 
 
 CovidPredictorService.add_asgi_middleware(JWTAuthMiddleware)
